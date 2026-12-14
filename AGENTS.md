@@ -12,7 +12,8 @@ Es un proyecto educativo para aprender a usar Express, EJS, HTML5, CSS3 y Javasc
 - Estructura del proyecto original creado con express-generator (`bin/www` + `app.js`)
 - Node con CommonJS (`require` / `module.exports`) y Express 4
 - Plantillas EJS con partials (`header`, `header-admin`, `footer`, `listado`)
-- Sesión con express-session para el login del administrador (usuario `admin` / `admin`)
+- Sesión con express-session para el login del administrador
+- Usuarios que pueden entrar en `data/usuarios.json` (`user`, `pass`, `rol`); para probar: `admin` / `admin`
 - Datos en `data/productos.json`, leídos y escritos de forma síncrona con `data/jsonStoreSyncCamisetas.js`
 - Todas las rutas en `routes/index.js`; las protegidas usan el middleware `middleware/auth.js`
 - Sin fetch ni API: formularios HTML (GET/POST) y redirecciones; el borrado es un POST
@@ -20,7 +21,7 @@ Es un proyecto educativo para aprender a usar Express, EJS, HTML5, CSS3 y Javasc
 ## Estructura
 - `routes/index.js`: rutas de la tienda, login/logout y administración
 - `middleware/auth.js`: deja pasar solo con sesión iniciada
-- `data/`: el JSON y su fichero de acceso. **No se modifican.**
+- `data/`: `productos.json` y su fichero de acceso (**no se modifican**) y `usuarios.json` (usuarios del login)
 - `views/`: una plantilla `.ejs` por página y `views/partials/` para lo reutilizable
 - `public/stylesheets/style.css`: solo `@import` del resto de CSS
 - `public/javascripts/app.js`: un único JS de cliente para todas las páginas

@@ -1,17 +1,25 @@
 var express = require('express');
 var router = express.Router();
+var fs = require('fs');
+var path = require('path');
 var productos = require('../data/jsonStoreSyncCamisetas');
 var Auth = require('../middleware/auth');
 
-// Usuario fijo de administrador (va aquí porque el fichero de datos no se modifica)
-const ADMIN = { user: 'admin', pass: 'admin' };
+/**
+ * Lee los usuarios que pueden entrar (data/usuarios.json).
+ * @returns {Array} lista de usuarios { user, pass, rol }
+ */
+function getUsuarios() {
+  const raw = fs.readFileSync(path.join(__dirname, '../data/usuarios.json'), 'utf8');
+  return JSON.parse(raw);
+}
 
 /**
- * Comprueba si usuario y contraseña son los del administrador.
- * @returns {boolean}
+ * Busca un usuario con ese nombre y contraseña.
+ * @returns {Object|undefined} el usuario si existe
  */
 function validateUser(user, pass) {
-  return user === ADMIN.user && pass === ADMIN.pass;
+  return getUsuarios().find(usuario => usuario.user === user && usuario.pass === pass);
 }
 
 // ---------------------------------------------------------------
@@ -77,7 +85,8 @@ router.post('/login', function (req, res, next) {
   if (pass.length === 0) {
     errores.push("Introduce tu contraseña");
   }
-  if (errores.length === 0 && !validateUser(user, pass)) {
+  const usuario = validateUser(user, pass);
+  if (errores.length === 0 && !usuario) {
     errores.push("Usuario o contraseña incorrectos. Inténtalo de nuevo.");
   }
 
@@ -87,7 +96,7 @@ router.post('/login', function (req, res, next) {
   }
 
   req.session.logged = true;
-  req.session.user = { name: user, role: "admin" };
+  req.session.user = { name: usuario.user, role: usuario.rol };
   res.redirect('/admin');
 });
 
