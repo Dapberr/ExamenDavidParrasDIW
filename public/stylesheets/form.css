@@ -9,9 +9,14 @@ section.login {
   }
 }
 
-/* Lista de errores de validación */
+/* Lista de errores de validación (con icono "!" delante de cada error) */
 ul.error-list {
   list-style: none;
+
+  li::before {
+    content: "! ";
+  }
+
   padding: 0.75rem 1rem;
   border: 2px solid var(--color_peligro);
   border-radius: var(--radio_tarjeta);
@@ -54,6 +59,11 @@ form.formulario {
     &:focus {
       outline: 2px solid var(--color_primer_plano);
     }
+  }
+
+  /* Si el login ha fallado, la contraseña se marca con borde grueso */
+  &.con-error input[type="password"] {
+    border: 2px solid var(--color_peligro);
   }
 
   button {

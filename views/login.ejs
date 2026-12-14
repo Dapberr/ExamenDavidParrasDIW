@@ -1,6 +1,8 @@
 <%
     // Errores opcionales que llegan desde la ruta POST /login
     const listaErrores = (typeof errores !== "undefined" && errores) ? errores : [];
+    // Usuario escrito antes (para no tener que repetirlo si falla)
+    const usuario = (typeof user !== "undefined") ? user : "";
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,14 +34,14 @@
       <% } %>
 
       <!-- Formulario que se envía por POST a /login -->
-      <form action="/login" method="POST" class="formulario">
+      <form action="/login" method="POST" class="formulario <%= (listaErrores.length > 0) ? 'con-error' : '' %>">
         <div>
           <label for="user">Username</label>
-          <input type="text" id="user" name="user" required placeholder="Your username">
+          <input type="text" id="user" name="user" value="<%= usuario %>" required placeholder="Your username" title="Enter your admin username">
         </div>
         <div>
           <label for="pass">Password</label>
-          <input type="password" id="pass" name="pass" required placeholder="Your password">
+          <input type="password" id="pass" name="pass" required placeholder="Your password" title="Enter your password">
         </div>
         <button type="submit">Log in</button>
       </form>

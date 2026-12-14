@@ -70,15 +70,33 @@ router.get('/login', function (req, res, next) {
   res.render('login');
 });
 
-/* POST /login — comprueba usuario y contraseña; si son correctos, guarda la sesión */
+/* POST /login — comprueba usuario y contraseña; si son correctos, guarda la sesión.
+   Si hay errores, vuelve a mostrar el formulario con los avisos y el usuario escrito */
 router.post('/login', function (req, res, next) {
-  if (validateUser(req.body.user, req.body.pass)) {
-    req.session.logged = true;
-    req.session.user = { name: req.body.user, role: "admin" };
-    res.redirect('/admin');
-  } else {
-    res.render('login', { errores: ['Wrong username or password'] });
+  const errores = [];
+  const user = req.body.user || '';
+  const pass = req.body.pass || '';
+
+  // Validación en servidor: campos vacíos
+  if (user.length === 0) {
+    errores.push("Please enter your username");
   }
+  if (pass.length === 0) {
+    errores.push("Please enter your password");
+  }
+  // Si están rellenos pero no coinciden con el administrador
+  if (errores.length === 0 && !validateUser(user, pass)) {
+    errores.push("Wrong username or password. Please try again.");
+  }
+
+  if (errores.length > 0) {
+    res.render('login', { errores, user });
+    return;
+  }
+
+  req.session.logged = true;
+  req.session.user = { name: user, role: "admin" };
+  res.redirect('/admin');
 });
 
 /* GET /logout — cierra la sesión y vuelve al inicio */
