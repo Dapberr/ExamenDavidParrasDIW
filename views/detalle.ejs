@@ -21,16 +21,19 @@
 
     <article class="ficha <%= camiseta.oferta ? 'oferta' : '' %>">
 
-      <!-- Imágenes: la primera grande y el resto en miniatura -->
+      <!-- Imágenes: la principal grande y todas en miniatura debajo -->
       <section class="imagenes">
         <figure>
-          <img class="caratula" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %> t-shirt">
+          <img class="caratula" id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %> t-shirt, view 1">
         </figure>
+
+        <!-- Miniaturas: al pulsar una, el JS cambia la imagen principal (data-src).
+             La primera empieza marcada como activa -->
         <div class="miniaturas">
           <% camiseta.imagenes.forEach((imagen, i) => { %>
-            <% if (i > 0) { %>
+            <button type="button" class="miniatura <%= (i === 0) ? 'activa' : '' %>" data-src="<%= imagen %>">
               <img src="<%= imagen %>" alt="<%= camiseta.nombre %> t-shirt, view <%= i + 1 %>">
-            <% } %>
+            </button>
           <% }) %>
         </div>
       </section>

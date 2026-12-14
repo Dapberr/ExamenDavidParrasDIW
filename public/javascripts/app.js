@@ -20,3 +20,23 @@ filtroColor?.addEventListener("change", () => {
         }
     });
 });
+
+/*
+ * Galería de la ficha: al pulsar una miniatura, la imagen principal
+ * pasa a ser esa (sin recargar la página). La URL se lee de data-src
+ * y la miniatura pulsada se marca con la clase "activa".
+ */
+const imagenPrincipal = document.querySelector("#imagen-principal");
+document.querySelectorAll(".miniaturas .miniatura").forEach(miniatura => {
+    miniatura.addEventListener("click", () => {
+        const img = miniatura.querySelector("img");
+        imagenPrincipal.src = miniatura.dataset.src;
+        imagenPrincipal.alt = img.alt;
+
+        // Quitamos "activa" de todas y se la ponemos solo a la pulsada
+        document.querySelectorAll(".miniaturas .miniatura").forEach(otra => {
+            otra.classList.remove("activa");
+        });
+        miniatura.classList.add("activa");
+    });
+});

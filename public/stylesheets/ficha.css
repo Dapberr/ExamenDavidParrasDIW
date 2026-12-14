@@ -52,11 +52,34 @@ article.ficha {
     gap: 0.5rem;
     margin-top: 0.5rem;
 
-    img {
+    /* Cada miniatura es un botón con la imagen dentro */
+    button.miniatura {
       width: 30%;
-      aspect-ratio: 1;
-      object-fit: cover;
+      padding: 0;
+      border: 3px solid transparent;
       border-radius: var(--radio_tarjeta);
+      background: none;
+      cursor: pointer;
+      overflow: hidden;
+      opacity: 0.6;
+      transition: opacity 0.3s, border-color 0.3s;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      /* Miniatura de la imagen que se está viendo */
+      &.activa {
+        opacity: 1;
+        border-color: var(--color_titulos);
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
     }
   }
 
