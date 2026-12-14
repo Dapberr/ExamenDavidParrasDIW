@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera común -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: camisetas en oferta -->
+  <main class="principal">
+    <%- include("partials/listado", { titulo: "On Sale", camisetas }) %>
+  </main>
+
+  <!-- Pie común -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>

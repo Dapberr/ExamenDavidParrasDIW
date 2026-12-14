@@ -1,0 +1,75 @@
+/* Listado de camisetas en tarjetas */
+section.listado {
+
+  /* Rejilla mobile-first: 1 columna en móvil */
+  .rejilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Tarjeta de cada camiseta */
+  article.tarjeta {
+    position: relative;
+    background-color: white;
+    border: 1px solid var(--color_borde);
+    border-radius: var(--radio_tarjeta);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+
+    /* Etiqueta "Sale" en las camisetas en oferta */
+    &.oferta::after {
+      content: "Sale";
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radio_tarjeta);
+      background-color: var(--color_peligro);
+      color: white;
+      font-weight: bold;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    img.caratula {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    figcaption {
+      padding: 0.5rem 1rem 0;
+      font-weight: bold;
+      color: var(--color_titulos);
+    }
+
+    .precio {
+      margin: 0;
+      padding: 0.25rem 1rem 1rem;
+      color: var(--color_resaltar);
+    }
+  }
+}
+
+/* Tablet: 3 columnas */
+@media (min-width: 600px) {
+  section.listado .rejilla {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Escritorio: 5 columnas */
+@media (min-width: 1000px) {
+  section.listado .rejilla {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

@@ -1,0 +1,62 @@
+/* Cabecera con flexbox (mobile-first: en columna) */
+header.header {
+  grid-area: cabecera;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color_primer_plano);
+
+  /* Nombre de la tienda */
+  .logo {
+    color: var(--color_fondo);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  /* Menú: los enlaces se colocan en fila y saltan de línea si no caben */
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Enlaces con aspecto de botón */
+  nav a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color_fondo);
+    border-radius: var(--radio_tarjeta);
+    color: var(--color_fondo);
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+
+    &:hover {
+      background-color: var(--color_fondo);
+      color: var(--color_primer_plano);
+    }
+
+    /* Los estilos vienen en minúscula del JSON: primera letra en mayúscula */
+    &.estilo {
+      text-transform: capitalize;
+    }
+  }
+}
+
+/* A partir de 600px: nombre a la izquierda y menú a la derecha */
+@media (min-width: 600px) {
+  header.header {
+    flex-direction: row;
+    justify-content: space-between;
+
+    nav ul {
+      justify-content: flex-end;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/* Variables globales: solo escala de grises (el color lo ponen las imágenes) */
+:root {
+  --color_fondo: #f2f2f2;
+  --color_primer_plano: #222222;
+  --color_titulos: #111111;
+  --color_resaltar: #555555;
+  --color_peligro: #000000;
+  --color_borde: #cccccc;
+  --ancho_pagina: 1200px;
+  --tipo_fuente: system-ui, sans-serif;
+  --radio_tarjeta: 0.5rem;
+}

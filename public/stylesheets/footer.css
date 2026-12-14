@@ -1,0 +1,8 @@
+/* Pie de página */
+footer.pie {
+  grid-area: pie;
+  padding: 1rem;
+  text-align: center;
+  background-color: var(--color_primer_plano);
+  color: var(--color_fondo);
+}

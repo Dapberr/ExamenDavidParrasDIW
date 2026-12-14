@@ -1,0 +1,32 @@
+/* Layout general de la página con grid: cabecera, principal y pie */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas: "cabecera" "principal" "pie";
+  grid-template-rows: auto 1fr auto;
+  background-color: var(--color_fondo);
+  color: var(--color_primer_plano);
+  font-family: var(--tipo_fuente);
+}
+
+main.principal {
+  grid-area: principal;
+  width: 100%;
+  max-width: var(--ancho_pagina);
+  margin: 0 auto;
+  padding: 1rem;
+
+  h1 {
+    color: var(--color_titulos);
+  }
+}
+
+/* Clase para ocultar elementos desde JS */
+.oculto {
+  display: none;
+}

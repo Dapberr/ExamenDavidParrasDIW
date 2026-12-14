@@ -1,0 +1,22 @@
+<!-- Cabecera pública: nombre de la tienda a la izquierda y menú a la derecha -->
+<header class="header">
+  <a href="/" class="logo">CamisetasShop</a>
+
+  <!-- Menú de navegación: los estilos se generan desde los datos -->
+  <nav>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <% estilos.forEach(estilo => { %>
+        <li><a href="/estilos/<%= estilo %>" class="estilo"><%= estilo %></a></li>
+      <% }) %>
+      <li><a href="/sobre-nosotros">Sobre Nosotros</a></li>
+
+      <!-- Login o Logout según si hay sesión iniciada -->
+      <% if (session && session.logged) { %>
+        <li><a href="/logout">Logout</a></li>
+      <% } else { %>
+        <li><a href="/login">Login</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>
