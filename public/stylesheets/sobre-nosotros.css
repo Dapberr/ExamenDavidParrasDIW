@@ -1,0 +1,69 @@
+/* Página "Sobre nosotros": mobile-first en una columna (texto y debajo la imagen) */
+section.sobre-nosotros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+
+  article.texto {
+    line-height: 1.6;
+
+    h1,
+    h2 {
+      color: var(--color_titulos);
+    }
+
+    strong {
+      color: var(--color_titulos);
+    }
+
+    ul {
+      padding-left: 1.5rem;
+
+      li {
+        margin-bottom: 0.4rem;
+      }
+    }
+  }
+
+  figure.imagen {
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 6 / 7;
+      object-fit: cover;
+      border-radius: var(--radio_tarjeta);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--color_resaltar);
+    }
+  }
+}
+
+/* Franja de autoría, encima del footer */
+section.autor {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-top: 1px solid var(--color_borde);
+  text-align: center;
+  font-weight: bold;
+  color: var(--color_resaltar);
+
+  p {
+    margin: 0;
+  }
+}
+
+/* A partir de 600px: texto a la izquierda e imagen a la derecha */
+@media (min-width: 600px) {
+  section.sobre-nosotros {
+    grid-template-columns: 3fr 2fr;
+  }
+}

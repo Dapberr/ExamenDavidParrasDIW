@@ -38,4 +38,9 @@ router.get('/camisetas/:id', function (req, res, next) {
   }
 });
 
+/* GET /sobre-nosotros — página informativa sobre la marca */
+router.get('/sobre-nosotros', function (req, res, next) {
+  res.render('sobre-nosotros');
+});
+
 module.exports = router;
