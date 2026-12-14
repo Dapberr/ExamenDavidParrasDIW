@@ -14,4 +14,15 @@ router.get('/', function (req, res, next) {
   res.render('index', { camisetas: ofertas });
 });
 
+/* GET /estilos/:estilo — camisetas de un estilo en cuadrícula; si no hay ninguna, error */
+router.get('/estilos/:estilo', function (req, res, next) {
+  const estilo = req.params.estilo;
+  const camisetas = productos.getByEstilo(estilo);
+  if (camisetas.length > 0) {
+    res.render('estilo', { camisetas, estilo });
+  } else {
+    res.render('error', { message: "That style does not exist", error: { status: "404", stack: "" } });
+  }
+});
+
 module.exports = router;

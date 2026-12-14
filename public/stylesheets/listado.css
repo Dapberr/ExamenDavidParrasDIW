@@ -1,6 +1,11 @@
 /* Listado de camisetas en tarjetas */
 section.listado {
 
+  /* El título puede venir del JSON en minúscula (ej. "casual") */
+  h1 {
+    text-transform: capitalize;
+  }
+
   /* Rejilla mobile-first: 1 columna en móvil */
   .rejilla {
     display: grid;
@@ -52,9 +57,17 @@ section.listado {
       color: var(--color_titulos);
     }
 
+    .detalles {
+      margin: 0;
+      padding: 0.25rem 1rem 0;
+      font-size: 0.9rem;
+      color: var(--color_resaltar);
+    }
+
     .precio {
       margin: 0;
       padding: 0.25rem 1rem 1rem;
+      font-weight: bold;
       color: var(--color_resaltar);
     }
   }
