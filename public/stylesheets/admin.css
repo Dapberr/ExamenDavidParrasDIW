@@ -1,0 +1,12 @@
+/* Saludo en la cabecera de admin (no es enlace) */
+header.header li.bienvenida {
+  padding: 0.4rem 0.8rem;
+  color: var(--color_fondo);
+}
+
+/* Panel de administración */
+section.admin {
+  h1 {
+    color: var(--color_titulos);
+  }
+}

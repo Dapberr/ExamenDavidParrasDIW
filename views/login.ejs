@@ -1,0 +1,55 @@
+<%
+    // Errores opcionales que llegan desde la ruta POST /login
+    const listaErrores = (typeof errores !== "undefined" && errores) ? errores : [];
+%>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera común -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: formulario de login -->
+  <main class="principal">
+    <section class="login">
+      <h1>Admin login</h1>
+
+      <!-- Lista de errores (solo si los hay) -->
+      <% if (listaErrores.length > 0) { %>
+      <ul class="error-list">
+          <% listaErrores.forEach(error => { %>
+              <li><%= error %></li>
+          <% }) %>
+      </ul>
+      <% } %>
+
+      <!-- Formulario que se envía por POST a /login -->
+      <form action="/login" method="POST" class="formulario">
+        <div>
+          <label for="user">Username</label>
+          <input type="text" id="user" name="user" required placeholder="Your username">
+        </div>
+        <div>
+          <label for="pass">Password</label>
+          <input type="password" id="pass" name="pass" required placeholder="Your password">
+        </div>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie común -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
