@@ -46,11 +46,14 @@
           <li><strong>Style:</strong> <span class="capital"><%= camiseta.estilo %></span></li>
           <li><strong>On sale:</strong> <%= camiseta.oferta ? 'Yes' : 'No' %></li>
         </ul>
+      </section>
 
-        <!-- La descripción viene con HTML desde nuestro JSON (contenido de confianza) -->
-        <div class="descripcion">
-          <%- camiseta.descripcion %>
-        </div>
+      <!-- Descripción amplia a todo el ancho de la ficha.
+           Viene con HTML (negritas, listas...) desde nuestro JSON, que es contenido
+           de confianza, por eso se imprime SIN escapar (con el guion) para que el HTML se interprete -->
+      <section class="descripcion">
+        <h2>Description</h2>
+        <%- camiseta.descripcion %>
       </section>
 
     </article>

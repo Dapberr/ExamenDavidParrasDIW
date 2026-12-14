@@ -85,8 +85,37 @@ article.ficha {
     .capital {
       text-transform: capitalize;
     }
+  }
 
-    .descripcion {
+  /* Descripción con formato: ocupa todas las columnas de la ficha */
+  .descripcion {
+    grid-column: 1 / -1;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color_borde);
+    line-height: 1.6;
+    color: var(--color_primer_plano);
+
+    h2 {
+      margin-top: 0;
+      color: var(--color_titulos);
+    }
+
+    /* Negritas más oscuras para que resalten */
+    strong {
+      color: var(--color_titulos);
+    }
+
+    /* Listas con viñetas y algo de sangría */
+    ul {
+      padding-left: 1.5rem;
+
+      li {
+        margin-bottom: 0.3rem;
+      }
+    }
+
+    /* Cursivas (ej. instrucciones de lavado) en un gris más suave */
+    em {
       color: var(--color_resaltar);
     }
   }
