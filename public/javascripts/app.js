@@ -52,3 +52,14 @@ document.querySelectorAll(".cerrar-sesion").forEach(enlace => {
         if (!confirmacion) ev.preventDefault();
     });
 });
+
+/*
+ * Confirmar antes de eliminar una camiseta (ficha, solo admin).
+ * Si se cancela, preventDefault anula el envío del formulario.
+ */
+document.querySelectorAll(".form-borrar").forEach(formulario => {
+    formulario.addEventListener("submit", (ev) => {
+        const confirmacion = confirm("Do you want to delete this t-shirt?");
+        if (!confirmacion) ev.preventDefault();
+    });
+});

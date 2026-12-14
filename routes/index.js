@@ -116,4 +116,15 @@ router.get('/admin', Auth, function (req, res, next) {
   res.render('admin', { camisetas });
 });
 
+/* POST /camisetas/borrar — elimina una camiseta por el id oculto del formulario (protegido) */
+router.post('/camisetas/borrar', Auth, function (req, res, next) {
+  const borrada = productos.remove(req.body.id);
+  if (borrada) {
+    res.redirect('/admin');
+  } else {
+    res.status(404);
+    res.render('error', { message: "Sorry, we couldn't find that t-shirt", error: { status: "404", stack: "" } });
+  }
+});
+
 module.exports = router;

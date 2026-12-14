@@ -55,6 +55,15 @@
         <a href="/estilos/<%= camiseta.estilo %>" class="boton-estilo">
           See all <span class="capital"><%= camiseta.estilo %></span> t-shirts
         </a>
+
+        <!-- Solo para el administrador: mini-formulario POST para eliminar la camiseta.
+             El id va en un input oculto; el JS pide confirmación antes de enviarlo -->
+        <% if (session && session.logged) { %>
+          <form action="/camisetas/borrar" method="POST" class="form-borrar">
+            <input type="hidden" name="id" value="<%= camiseta.id %>">
+            <button type="submit" class="boton-borrar">Delete t-shirt</button>
+          </form>
+        <% } %>
       </section>
 
       <!-- Descripción amplia a todo el ancho de la ficha.

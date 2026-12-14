@@ -118,6 +118,28 @@ article.ficha {
       }
     }
 
+    /* Formulario de borrado (solo admin) */
+    form.form-borrar {
+      margin-top: 1rem;
+    }
+
+    button.boton-borrar {
+      padding: 0.6rem 1.2rem;
+      border: 2px solid var(--color_peligro);
+      border-radius: var(--radio_tarjeta);
+      background-color: white;
+      color: var(--color_peligro);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+
+      &:hover {
+        background-color: var(--color_peligro);
+        color: white;
+      }
+    }
+
     /* Botón para ir al listado del mismo estilo */
     a.boton-estilo {
       display: inline-block;
