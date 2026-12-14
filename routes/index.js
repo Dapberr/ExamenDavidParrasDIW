@@ -23,7 +23,9 @@ router.get('/estilos/:estilo', function (req, res, next) {
   if (camisetas.length > 0) {
     res.render('estilo', { camisetas, estilo, colores });
   } else {
-    res.render('error', { message: "That style does not exist", error: { status: "404", stack: "" } });
+    // Código 404 y mensaje claro indicando qué estilo se buscó
+    res.status(404);
+    res.render('error', { message: `Sorry, the style "${estilo}" does not exist`, error: { status: "404", stack: "" } });
   }
 });
 
@@ -34,7 +36,9 @@ router.get('/camisetas/:id', function (req, res, next) {
   if (camiseta) {
     res.render('detalle', { camiseta });
   } else {
-    res.render('error', { message: "That t-shirt does not exist", error: { status: "404", stack: "" } });
+    // Código 404 y mensaje claro: esa camiseta no está en el catálogo
+    res.status(404);
+    res.render('error', { message: "Sorry, we couldn't find that t-shirt", error: { status: "404", stack: "" } });
   }
 });
 

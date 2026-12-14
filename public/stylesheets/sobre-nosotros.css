@@ -52,7 +52,7 @@ section.autor {
   margin-top: 2rem;
   padding: 1rem;
   border-top: 1px solid var(--color_borde);
-  text-align: center;
+  text-align: left;
   font-weight: bold;
   color: var(--color_resaltar);
 

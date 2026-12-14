@@ -13,11 +13,41 @@
   <!-- Cabecera común -->
   <%- include("partials/header") %>
 
-  <!-- Mensaje de error -->
+  <!-- Contenido principal: mensaje de error claro y opciones para seguir -->
   <main class="principal">
-    <h1><%= message %></h1>
-    <h2><%= error.status %></h2>
-    <pre><%= error.stack %></pre>
+    <section class="error">
+
+      <!-- Código de error (solo si lo tenemos) -->
+      <% if (error.status) { %>
+        <p class="codigo"><%= error.status %></p>
+      <% } %>
+
+      <!-- Mensaje que llega desde la ruta -->
+      <h1><%= message %></h1>
+
+      <!-- Explicación según el tipo de error -->
+      <% if (error.status == 404) { %>
+        <p>It may have been removed, or the link may be wrong. Try one of these options:</p>
+      <% } else { %>
+        <p>Something went wrong on our side. Please try again in a few minutes.</p>
+      <% } %>
+
+      <!-- Salidas para no quedarse perdido: inicio y los estilos (desde los datos) -->
+      <nav class="acciones">
+        <ul>
+          <li><a href="/" class="boton-inicio">Go to home</a></li>
+          <% estilos.forEach(estilo => { %>
+            <li><a href="/estilos/<%= estilo %>" class="estilo"><%= estilo %></a></li>
+          <% }) %>
+        </ul>
+      </nav>
+
+      <!-- Detalle técnico solo para errores del servidor en desarrollo (no en un 404) -->
+      <% if (error.stack && error.status != 404) { %>
+        <pre><%= error.stack %></pre>
+      <% } %>
+
+    </section>
   </main>
 
   <!-- Pie común -->
