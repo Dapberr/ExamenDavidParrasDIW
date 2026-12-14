@@ -14,7 +14,7 @@
       <!-- Login o Logout según si hay sesión iniciada -->
       <% if (session && session.logged) { %>
         <li><a href="/admin">Admin</a></li>
-        <li><a href="/logout">Logout</a></li>
+        <li><a href="/logout" class="cerrar-sesion">Logout</a></li>
       <% } else { %>
         <li><a href="/login">Login</a></li>
       <% } %>

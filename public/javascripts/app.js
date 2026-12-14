@@ -40,3 +40,15 @@ document.querySelectorAll(".miniaturas .miniatura").forEach(miniatura => {
         miniatura.classList.add("activa");
     });
 });
+
+/*
+ * Confirmar antes de cerrar sesión.
+ * Si el usuario pulsa "Cancelar" en el confirm, se anula la navegación
+ * del enlace con preventDefault y sigue con la sesión iniciada.
+ */
+document.querySelectorAll(".cerrar-sesion").forEach(enlace => {
+    enlace.addEventListener("click", (ev) => {
+        const confirmacion = confirm("Do you want to log out?");
+        if (!confirmacion) ev.preventDefault();
+    });
+});
