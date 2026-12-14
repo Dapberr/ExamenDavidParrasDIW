@@ -15,6 +15,17 @@
 
   <!-- Contenido principal: camisetas del estilo elegido -->
   <main class="principal">
+    <!-- Filtro por color: solo los colores que existen en este estilo -->
+    <form class="filtro">
+      <label for="filtro-color">Filter by color</label>
+      <select id="filtro-color" name="color">
+        <option value="">All colors</option>
+        <% colores.forEach(color => { %>
+          <option value="<%= color %>"><%= color %></option>
+        <% }) %>
+      </select>
+    </form>
+
     <%- include("partials/listado", { titulo: estilo, camisetas }) %>
   </main>
 

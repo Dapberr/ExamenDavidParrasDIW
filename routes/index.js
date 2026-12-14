@@ -18,8 +18,10 @@ router.get('/', function (req, res, next) {
 router.get('/estilos/:estilo', function (req, res, next) {
   const estilo = req.params.estilo;
   const camisetas = productos.getByEstilo(estilo);
+  // Colores únicos (con Set) que existen SOLO en este estilo, para el filtro
+  const colores = new Set(camisetas.map(camiseta => camiseta.color));
   if (camisetas.length > 0) {
-    res.render('estilo', { camisetas, estilo });
+    res.render('estilo', { camisetas, estilo, colores });
   } else {
     res.render('error', { message: "That style does not exist", error: { status: "404", stack: "" } });
   }

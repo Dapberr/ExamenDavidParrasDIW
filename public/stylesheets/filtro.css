@@ -1,0 +1,24 @@
+/* Formulario de filtro por color (flexbox) */
+form.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  label {
+    font-weight: bold;
+    color: var(--color_titulos);
+  }
+
+  select {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color_borde);
+    border-radius: var(--radio_tarjeta);
+    background-color: white;
+    color: var(--color_primer_plano);
+    font-family: var(--tipo_fuente);
+    /* Los colores vienen en minúscula del JSON */
+    text-transform: capitalize;
+  }
+}
