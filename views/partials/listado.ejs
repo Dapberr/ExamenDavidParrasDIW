@@ -11,13 +11,16 @@
   <div class="rejilla">
     <% camisetas.forEach(c => { %>
       <article class="tarjeta <%= c.oferta ? 'oferta' : '' %>" data-estilo="<%= c.estilo %>" data-color="<%= c.color %>">
-        <figure>
-          <img class="caratula" src="<%= c.imagenes[0] %>" alt="<%= c.nombre %> t-shirt">
-          <figcaption><%= c.nombre %></figcaption>
-        </figure>
-        <!-- Datos para comparar de un vistazo -->
-        <p class="detalles">Size <%= c.talla %> · <%= c.color %></p>
-        <p class="precio"><%= c.precio.toFixed(2) %> €</p>
+        <!-- Toda la tarjeta enlaza a la ficha de la camiseta -->
+        <a href="/camisetas/<%= c.id %>">
+          <figure>
+            <img class="caratula" src="<%= c.imagenes[0] %>" alt="<%= c.nombre %> t-shirt">
+            <figcaption><%= c.nombre %></figcaption>
+          </figure>
+          <!-- Datos para comparar de un vistazo -->
+          <p class="detalles">Size <%= c.talla %> · <%= c.color %></p>
+          <p class="precio"><%= c.precio.toFixed(2) %> €</p>
+        </a>
       </article>
     <% }) %>
   </div>

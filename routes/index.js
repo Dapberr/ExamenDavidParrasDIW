@@ -27,4 +27,15 @@ router.get('/estilos/:estilo', function (req, res, next) {
   }
 });
 
+/* GET /camisetas/:id — ficha de una camiseta; si no existe, página de error */
+router.get('/camisetas/:id', function (req, res, next) {
+  const id = req.params.id;
+  const camiseta = productos.getById(id);
+  if (camiseta) {
+    res.render('detalle', { camiseta });
+  } else {
+    res.render('error', { message: "That t-shirt does not exist", error: { status: "404", stack: "" } });
+  }
+});
+
 module.exports = router;

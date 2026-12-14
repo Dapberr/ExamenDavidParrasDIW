@@ -1,0 +1,100 @@
+/* Enlace de volver al listado */
+a.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--color_resaltar);
+  text-transform: capitalize;
+
+  &:hover {
+    color: var(--color_titulos);
+  }
+}
+
+/* Ficha de detalle: mobile-first en una columna */
+article.ficha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: var(--radio_tarjeta);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  /* Etiqueta "Sale" si está en oferta */
+  &.oferta::after {
+    content: "Sale";
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radio_tarjeta);
+    background-color: var(--color_peligro);
+    color: white;
+    font-weight: bold;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img.caratula {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radio_tarjeta);
+  }
+
+  /* Miniaturas en fila con flexbox */
+  .miniaturas {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+
+    img {
+      width: 30%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--radio_tarjeta);
+    }
+  }
+
+  .datos {
+    h1 {
+      margin-top: 0;
+      color: var(--color_titulos);
+    }
+
+    .precio {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--color_primer_plano);
+    }
+
+    ul.caracteristicas {
+      list-style: none;
+      padding: 0;
+
+      li {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--color_borde);
+      }
+    }
+
+    .capital {
+      text-transform: capitalize;
+    }
+
+    .descripcion {
+      color: var(--color_resaltar);
+    }
+  }
+}
+
+/* A partir de 600px: imágenes a la izquierda (1fr) y datos a la derecha (2fr) */
+@media (min-width: 600px) {
+  article.ficha {
+    grid-template-columns: 1fr 2fr;
+  }
+}

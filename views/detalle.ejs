@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= camiseta.nombre %> · CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera común -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: ficha de la camiseta -->
+  <main class="principal">
+
+    <!-- Enlace para volver al listado de su estilo -->
+    <a href="/estilos/<%= camiseta.estilo %>" class="volver">&larr; Back to <%= camiseta.estilo %></a>
+
+    <article class="ficha <%= camiseta.oferta ? 'oferta' : '' %>">
+
+      <!-- Imágenes: la primera grande y el resto en miniatura -->
+      <section class="imagenes">
+        <figure>
+          <img class="caratula" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %> t-shirt">
+        </figure>
+        <div class="miniaturas">
+          <% camiseta.imagenes.forEach((imagen, i) => { %>
+            <% if (i > 0) { %>
+              <img src="<%= imagen %>" alt="<%= camiseta.nombre %> t-shirt, view <%= i + 1 %>">
+            <% } %>
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- Datos de la camiseta -->
+      <section class="datos">
+        <h1><%= camiseta.nombre %></h1>
+        <p class="precio"><%= camiseta.precio.toFixed(2) %> €</p>
+
+        <ul class="caracteristicas">
+          <li><strong>Size:</strong> <%= camiseta.talla %></li>
+          <li><strong>Color:</strong> <span class="capital"><%= camiseta.color %></span></li>
+          <li><strong>Style:</strong> <span class="capital"><%= camiseta.estilo %></span></li>
+          <li><strong>On sale:</strong> <%= camiseta.oferta ? 'Yes' : 'No' %></li>
+        </ul>
+
+        <!-- La descripción viene con HTML desde nuestro JSON (contenido de confianza) -->
+        <div class="descripcion">
+          <%- camiseta.descripcion %>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Pie común -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
