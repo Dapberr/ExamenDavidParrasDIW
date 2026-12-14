@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
@@ -10,39 +10,34 @@
 
 <body>
 
-  <!-- Cabecera común -->
   <%- include("partials/header") %>
 
-  <!-- Contenido principal: mensaje de error claro y opciones para seguir -->
+  <!-- Mensaje de error y enlaces para seguir navegando -->
   <main class="principal">
     <section class="error">
 
-      <!-- Código de error (solo si lo tenemos) -->
       <% if (error.status) { %>
         <p class="codigo"><%= error.status %></p>
       <% } %>
 
-      <!-- Mensaje que llega desde la ruta -->
       <h1><%= message %></h1>
 
-      <!-- Explicación según el tipo de error -->
       <% if (error.status == 404) { %>
-        <p>It may have been removed, or the link may be wrong. Try one of these options:</p>
+        <p>Puede que se haya eliminado o que el enlace no sea correcto. Prueba una de estas opciones:</p>
       <% } else { %>
-        <p>Something went wrong on our side. Please try again in a few minutes.</p>
+        <p>Algo ha fallado por nuestra parte. Vuelve a intentarlo en unos minutos.</p>
       <% } %>
 
-      <!-- Salidas para no quedarse perdido: inicio y los estilos (desde los datos) -->
       <nav class="acciones">
         <ul>
-          <li><a href="/" class="boton-inicio">Go to home</a></li>
+          <li><a href="/" class="boton-inicio">Ir al inicio</a></li>
           <% estilos.forEach(estilo => { %>
             <li><a href="/estilos/<%= estilo %>" class="estilo"><%= estilo %></a></li>
           <% }) %>
         </ul>
       </nav>
 
-      <!-- Detalle técnico solo para errores del servidor en desarrollo (no en un 404) -->
+      <!-- Traza técnica solo en errores del servidor -->
       <% if (error.stack && error.status != 404) { %>
         <pre><%= error.stack %></pre>
       <% } %>
@@ -50,7 +45,6 @@
     </section>
   </main>
 
-  <!-- Pie común -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>

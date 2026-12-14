@@ -1,8 +1,14 @@
 /* Pie de página */
 footer.pie {
   grid-area: pie;
-  padding: 1rem;
+  padding: 1.5rem 1rem;
   text-align: center;
-  background-color: var(--color_primer_plano);
-  color: var(--color_fondo);
+  background-color: var(--color_superficie);
+  border-top: 1px solid var(--color_borde);
+  color: var(--color_resaltar);
+  font-size: 0.9rem;
+
+  p {
+    margin: 0.2rem 0;
+  }
 }

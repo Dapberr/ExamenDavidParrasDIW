@@ -5,26 +5,24 @@
     const usuario = (typeof user !== "undefined") ? user : "";
 %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login · CamisetasShop</title>
+  <title>Iniciar sesión · CamisetasShop</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
 
-  <!-- Cabecera común -->
   <%- include("partials/header") %>
 
-  <!-- Contenido principal: formulario de login -->
   <main class="principal">
     <section class="login">
-      <h1>Admin login</h1>
+      <h1>Acceso de administrador</h1>
 
-      <!-- Lista de errores (solo si los hay) -->
+      <!-- Errores de validación -->
       <% if (listaErrores.length > 0) { %>
       <ul class="error-list">
           <% listaErrores.forEach(error => { %>
@@ -33,22 +31,20 @@
       </ul>
       <% } %>
 
-      <!-- Formulario que se envía por POST a /login -->
       <form action="/login" method="POST" class="formulario <%= (listaErrores.length > 0) ? 'con-error' : '' %>">
         <div>
-          <label for="user">Username</label>
-          <input type="text" id="user" name="user" value="<%= usuario %>" required placeholder="Your username" title="Enter your admin username">
+          <label for="user">Usuario</label>
+          <input type="text" id="user" name="user" value="<%= usuario %>" required placeholder="Tu usuario" title="Introduce tu usuario de administrador">
         </div>
         <div>
-          <label for="pass">Password</label>
-          <input type="password" id="pass" name="pass" required placeholder="Your password" title="Enter your password">
+          <label for="pass">Contraseña</label>
+          <input type="password" id="pass" name="pass" required placeholder="Tu contraseña" title="Introduce tu contraseña">
         </div>
-        <button type="submit">Log in</button>
+        <button type="submit">Entrar</button>
       </form>
     </section>
   </main>
 
-  <!-- Pie común -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>

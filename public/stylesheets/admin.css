@@ -1,12 +1,19 @@
-/* Saludo en la cabecera de admin (no es enlace) */
+/* Saludo en la cabecera de admin */
 header.header li.bienvenida {
   padding: 0.4rem 0.8rem;
-  color: var(--color_fondo);
+  color: var(--color_titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 /* Panel de administración */
 section.admin {
+  padding: 1.5rem;
+  background-color: var(--color_superficie);
+  border: 1px solid var(--color_borde);
+  border-radius: var(--radio_tarjeta);
+
   h1 {
-    color: var(--color_titulos);
+    margin-top: 0;
   }
 }

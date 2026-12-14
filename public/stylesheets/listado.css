@@ -1,46 +1,48 @@
 /* Listado de camisetas en tarjetas */
 section.listado {
 
-  /* El título puede venir del JSON en minúscula (ej. "casual") */
   h1 {
+    margin-top: 0;
     text-transform: capitalize;
   }
 
-  /* Rejilla mobile-first: 1 columna en móvil */
+  /* Rejilla: 1 columna en móvil */
   .rejilla {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
-  /* Tarjeta de cada camiseta */
   article.tarjeta {
     position: relative;
-    background-color: white;
+    background-color: var(--color_superficie);
     border: 1px solid var(--color_borde);
     border-radius: var(--radio_tarjeta);
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    transition: transform 0.3s;
+    box-shadow: var(--sombra_suave);
+    transition: transform 0.25s, box-shadow 0.25s;
 
     &:hover {
-      transform: scale(1.03);
+      transform: scale(1.02);
+      box-shadow: var(--sombra_hover);
     }
 
-    /* Etiqueta "Sale" en las camisetas en oferta */
+    /* Etiqueta "Oferta" */
     &.oferta::after {
-      content: "Sale";
+      content: "Oferta";
       position: absolute;
-      top: 0.5rem;
-      left: 0.5rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radio_tarjeta);
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--radio_boton);
       background-color: var(--color_peligro);
-      color: white;
-      font-weight: bold;
+      color: var(--color_superficie);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
-    /* Enlace que envuelve la tarjeta: sin subrayado ni color de enlace */
     a {
       display: block;
       color: inherit;
@@ -59,23 +61,24 @@ section.listado {
     }
 
     figcaption {
-      padding: 0.5rem 1rem 0;
-      font-weight: bold;
+      padding: 0.75rem 1rem 0;
+      font-weight: 600;
       color: var(--color_titulos);
     }
 
     .detalles {
       margin: 0;
-      padding: 0.25rem 1rem 0;
-      font-size: 0.9rem;
+      padding: 0.15rem 1rem 0;
+      font-size: 0.85rem;
       color: var(--color_resaltar);
+      text-transform: capitalize;
     }
 
     .precio {
       margin: 0;
-      padding: 0.25rem 1rem 1rem;
-      font-weight: bold;
-      color: var(--color_resaltar);
+      padding: 0.4rem 1rem 1rem;
+      font-weight: 700;
+      color: var(--color_titulos);
     }
   }
 }

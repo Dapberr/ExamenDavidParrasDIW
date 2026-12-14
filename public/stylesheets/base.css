@@ -1,4 +1,4 @@
-/* Layout general de la página con grid: cabecera, principal y pie */
+/* Layout general con grid: cabecera, principal y pie */
 * {
   box-sizing: border-box;
 }
@@ -12,6 +12,23 @@ body {
   background-color: var(--color_fondo);
   color: var(--color_primer_plano);
   font-family: var(--tipo_fuente);
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  color: var(--color_titulos);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+h2 {
+  font-size: 1.2rem;
 }
 
 main.principal {
@@ -19,14 +36,16 @@ main.principal {
   width: 100%;
   max-width: var(--ancho_pagina);
   margin: 0 auto;
-  padding: 1rem;
-
-  h1 {
-    color: var(--color_titulos);
-  }
+  padding: 1.5rem 1rem 3rem;
 }
 
 /* Clase para ocultar elementos desde JS */
 .oculto {
   display: none;
+}
+
+@media (min-width: 1000px) {
+  main.principal {
+    padding: 2.5rem 2rem 4rem;
+  }
 }

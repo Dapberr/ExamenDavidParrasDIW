@@ -26,7 +26,7 @@ app.use(session({
   saveUninitialized: false
 }));
 
-// Expone la sesión y datos comunes a TODAS las plantillas
+// Sesión y estilos disponibles en todas las plantillas
 app.use(function (req, res, next) {
   res.locals.session = req.session;
   res.locals.estilos = productos.getDistinct('estilo');
@@ -39,7 +39,7 @@ app.use('/', indexRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
-  next(createError(404, "Sorry, the page you are looking for does not exist"));
+  next(createError(404, "Lo sentimos, la página que buscas no existe"));
 });
 
 // error handler

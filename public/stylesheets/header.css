@@ -1,59 +1,70 @@
-/* Cabecera con flexbox (mobile-first: en columna) */
+/* Cabecera con flexbox (móvil: en columna) */
 header.header {
   grid-area: cabecera;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   padding: 1rem;
-  background-color: var(--color_primer_plano);
+  background-color: var(--color_superficie);
+  border-bottom: 1px solid var(--color_borde);
 
-  /* Nombre de la tienda */
   .logo {
-    color: var(--color_fondo);
-    font-size: 1.5rem;
-    font-weight: bold;
+    color: var(--color_titulos);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 
-  /* Menú: los enlaces se colocan en fila y saltan de línea si no caben */
   nav ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  /* Enlaces con aspecto de botón */
   nav a {
     display: block;
     padding: 0.4rem 0.8rem;
-    border: 1px solid var(--color_fondo);
-    border-radius: var(--radio_tarjeta);
-    color: var(--color_fondo);
+    border-radius: var(--radio_boton);
+    color: var(--color_resaltar);
+    font-size: 0.95rem;
     text-decoration: none;
-    transition: background-color 0.3s, color 0.3s;
+    transition: background-color 0.2s, color 0.2s;
 
     &:hover {
-      background-color: var(--color_fondo);
-      color: var(--color_primer_plano);
+      background-color: var(--color_suave);
+      color: var(--color_titulos);
     }
 
-    /* Los estilos vienen en minúscula del JSON: primera letra en mayúscula */
     &.estilo {
       text-transform: capitalize;
+    }
+
+    /* Login y cerrar sesión como botón oscuro */
+    &.boton-login,
+    &.cerrar-sesion {
+      background-color: var(--color_primer_plano);
+      color: var(--color_superficie);
+
+      &:hover {
+        background-color: var(--color_resaltar);
+        color: var(--color_superficie);
+      }
     }
   }
 }
 
-/* A partir de 600px: nombre a la izquierda y menú a la derecha */
+/* Desde 600px: nombre a la izquierda y menú a la derecha */
 @media (min-width: 600px) {
   header.header {
     flex-direction: row;
     justify-content: space-between;
+    padding: 1rem 1.5rem;
 
     nav ul {
       justify-content: flex-end;

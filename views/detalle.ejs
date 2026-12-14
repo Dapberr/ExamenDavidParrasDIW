@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
@@ -10,74 +10,66 @@
 
 <body>
 
-  <!-- Cabecera común -->
   <%- include("partials/header") %>
 
-  <!-- Contenido principal: ficha de la camiseta -->
   <main class="principal">
 
-    <!-- Enlace para volver al listado de su estilo -->
-    <a href="/estilos/<%= camiseta.estilo %>" class="volver">&larr; Back to <%= camiseta.estilo %></a>
+    <a href="/estilos/<%= camiseta.estilo %>" class="volver">&larr; Volver a <%= camiseta.estilo %></a>
 
     <article class="ficha <%= camiseta.oferta ? 'oferta' : '' %>">
 
-      <!-- Imágenes: la principal grande y todas en miniatura debajo -->
+      <!-- Columna izquierda: imágenes -->
       <section class="imagenes">
         <figure>
-          <img class="caratula" id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %> t-shirt, view 1">
+          <img class="caratula" id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %> camiseta, vista 1">
         </figure>
 
-        <!-- Miniaturas: al pulsar una, el JS cambia la imagen principal (data-src).
-             La primera empieza marcada como activa -->
+        <!-- Miniaturas: app.js cambia la imagen principal con data-src -->
         <div class="miniaturas">
           <% camiseta.imagenes.forEach((imagen, i) => { %>
             <button type="button" class="miniatura <%= (i === 0) ? 'activa' : '' %>" data-src="<%= imagen %>">
-              <img src="<%= imagen %>" alt="<%= camiseta.nombre %> t-shirt, view <%= i + 1 %>">
+              <img src="<%= imagen %>" alt="<%= camiseta.nombre %> camiseta, vista <%= i + 1 %>">
             </button>
           <% }) %>
         </div>
       </section>
 
-      <!-- Datos de la camiseta -->
+      <!-- Columna derecha: datos -->
       <section class="datos">
         <h1><%= camiseta.nombre %></h1>
         <p class="precio"><%= camiseta.precio.toFixed(2) %> €</p>
 
         <ul class="caracteristicas">
-          <li><strong>Size:</strong> <%= camiseta.talla %></li>
+          <li><strong>Talla:</strong> <%= camiseta.talla %></li>
           <li><strong>Color:</strong> <span class="capital"><%= camiseta.color %></span></li>
-          <!-- El estilo enlaza al listado de ese estilo -->
-          <li><strong>Style:</strong> <a href="/estilos/<%= camiseta.estilo %>" class="capital"><%= camiseta.estilo %></a></li>
-          <li><strong>On sale:</strong> <%= camiseta.oferta ? 'Yes' : 'No' %></li>
+          <li><strong>Estilo:</strong> <a href="/estilos/<%= camiseta.estilo %>" class="capital"><%= camiseta.estilo %></a></li>
+          <li><strong>En oferta:</strong> <%= camiseta.oferta ? 'Sí' : 'No' %></li>
         </ul>
 
-        <!-- Botón para seguir explorando camisetas del mismo estilo -->
-        <a href="/estilos/<%= camiseta.estilo %>" class="boton-estilo">
-          See all <span class="capital"><%= camiseta.estilo %></span> t-shirts
-        </a>
+        <!-- La descripción trae HTML del JSON (de confianza): se imprime sin escapar -->
+        <div class="descripcion">
+          <h2>Descripción</h2>
+          <%- camiseta.descripcion %>
+        </div>
 
-        <!-- Solo para el administrador: mini-formulario POST para eliminar la camiseta.
-             El id va en un input oculto; el JS pide confirmación antes de enviarlo -->
-        <% if (session && session.logged) { %>
-          <form action="/camisetas/borrar" method="POST" class="form-borrar">
-            <input type="hidden" name="id" value="<%= camiseta.id %>">
-            <button type="submit" class="boton-borrar">Delete t-shirt</button>
-          </form>
-        <% } %>
-      </section>
+        <div class="acciones">
+          <a href="/estilos/<%= camiseta.estilo %>" class="boton-estilo">
+            Ver todas las camisetas <span class="capital"><%= camiseta.estilo %></span>
+          </a>
 
-      <!-- Descripción amplia a todo el ancho de la ficha.
-           Viene con HTML (negritas, listas...) desde nuestro JSON, que es contenido
-           de confianza, por eso se imprime SIN escapar (con el guion) para que el HTML se interprete -->
-      <section class="descripcion">
-        <h2>Description</h2>
-        <%- camiseta.descripcion %>
+          <!-- Solo admin: borrado por POST con el id oculto -->
+          <% if (session && session.logged) { %>
+            <form action="/camisetas/borrar" method="POST" class="form-borrar">
+              <input type="hidden" name="id" value="<%= camiseta.id %>">
+              <button type="submit" class="boton-borrar">Eliminar camiseta</button>
+            </form>
+          <% } %>
+        </div>
       </section>
 
     </article>
   </main>
 
-  <!-- Pie común -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>

@@ -1,11 +1,11 @@
-<!-- Cabecera del panel de administración: saludo al usuario y salida -->
+<!-- Cabecera de administración -->
 <header class="header">
-  <a href="/admin" class="logo">CamisetasShop · Admin</a>
+  <a href="/admin" class="logo">CamisetasShop · Administración</a>
   <nav>
     <ul>
-      <li class="bienvenida">Welcome, <%= session.user.name %></li>
-      <li><a href="/">View shop</a></li>
-      <li><a href="/logout" class="cerrar-sesion">Logout</a></li>
+      <li class="bienvenida">Bienvenido/a, <%= session.user.name %></li>
+      <li><a href="/">Ver tienda</a></li>
+      <li><a href="/logout" class="cerrar-sesion">Cerrar sesión</a></li>
     </ul>
   </nav>
 </header>

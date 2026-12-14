@@ -1,56 +1,56 @@
-/* Página de error: centrada y con salidas claras */
+/* Página de error */
 section.error {
-  max-width: 40rem;
+  max-width: 36rem;
   margin: 2rem auto;
-  padding: 2rem 1rem;
+  padding: 2.5rem 1.5rem;
   text-align: center;
-  background-color: white;
+  background-color: var(--color_superficie);
+  border: 1px solid var(--color_borde);
   border-radius: var(--radio_tarjeta);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--sombra_suave);
 
-  /* Número del error grande y suave */
   .codigo {
     margin: 0;
-    font-size: clamp(3rem, 12vw, 6rem);
-    font-weight: bold;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
     color: var(--color_borde);
-  }
-
-  h1 {
-    color: var(--color_titulos);
   }
 
   p {
     color: var(--color_resaltar);
   }
 
-  /* Botones de salida en fila con flexbox */
   nav.acciones ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
-    list-style: none;
+    margin: 1.5rem 0 0;
     padding: 0;
+    list-style: none;
 
     a {
       display: block;
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--color_primer_plano);
-      border-radius: var(--radio_tarjeta);
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--color_borde);
+      border-radius: var(--radio_boton);
       color: var(--color_primer_plano);
       text-decoration: none;
-      transition: background-color 0.3s, color 0.3s;
+      transition: background-color 0.2s, border-color 0.2s;
 
       &:hover {
-        background-color: var(--color_primer_plano);
-        color: var(--color_fondo);
+        background-color: var(--color_suave);
       }
 
-      /* El botón de inicio destaca más */
       &.boton-inicio {
+        border-color: var(--color_primer_plano);
         background-color: var(--color_primer_plano);
-        color: var(--color_fondo);
+        color: var(--color_superficie);
+
+        &:hover {
+          background-color: var(--color_resaltar);
+        }
       }
 
       &.estilo {
@@ -59,7 +59,6 @@ section.error {
     }
   }
 
-  /* Detalle técnico (solo en errores del servidor) */
   pre {
     text-align: left;
     overflow: auto;

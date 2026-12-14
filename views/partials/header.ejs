@@ -1,8 +1,7 @@
-<!-- Cabecera pública: nombre de la tienda a la izquierda y menú a la derecha -->
+<!-- Cabecera pública: los estilos del menú salen de los datos -->
 <header class="header">
   <a href="/" class="logo">CamisetasShop</a>
 
-  <!-- Menú de navegación: los estilos se generan desde los datos -->
   <nav>
     <ul>
       <li><a href="/">Inicio</a></li>
@@ -11,12 +10,12 @@
       <% }) %>
       <li><a href="/sobre-nosotros">Sobre Nosotros</a></li>
 
-      <!-- Login o Logout según si hay sesión iniciada -->
+      <!-- Login o cerrar sesión según la sesión -->
       <% if (session && session.logged) { %>
-        <li><a href="/admin">Admin</a></li>
-        <li><a href="/logout" class="cerrar-sesion">Logout</a></li>
+        <li><a href="/admin">Administración</a></li>
+        <li><a href="/logout" class="cerrar-sesion">Cerrar sesión</a></li>
       <% } else { %>
-        <li><a href="/login">Login</a></li>
+        <li><a href="/login" class="boton-login">Login</a></li>
       <% } %>
     </ul>
   </nav>

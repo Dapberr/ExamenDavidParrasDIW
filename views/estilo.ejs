@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
@@ -10,16 +10,15 @@
 
 <body>
 
-  <!-- Cabecera común -->
   <%- include("partials/header") %>
 
   <!-- Contenido principal: camisetas del estilo elegido -->
   <main class="principal">
-    <!-- Filtro por color: solo los colores que existen en este estilo -->
+    <!-- Filtro por color (lo gestiona app.js) -->
     <form class="filtro">
-      <label for="filtro-color">Filter by color</label>
+      <label for="filtro-color">Filtrar por color</label>
       <select id="filtro-color" name="color">
-        <option value="">All colors</option>
+        <option value="">Todos los colores</option>
         <% colores.forEach(color => { %>
           <option value="<%= color %>"><%= color %></option>
         <% }) %>
@@ -29,7 +28,6 @@
     <%- include("partials/listado", { titulo: estilo, camisetas }) %>
   </main>
 
-  <!-- Pie común -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>

@@ -1,12 +1,17 @@
-/* Variables globales: solo escala de grises (el color lo ponen las imágenes) */
+/* Variables: solo grises, el color lo ponen las imágenes */
 :root {
-  --color_fondo: #f2f2f2;
-  --color_primer_plano: #222222;
+  --color_fondo: #f7f7f7;
+  --color_superficie: #ffffff;
+  --color_primer_plano: #1f1f1f;
   --color_titulos: #111111;
-  --color_resaltar: #555555;
+  --color_resaltar: #6b6b6b;
+  --color_suave: #ececec;
   --color_peligro: #000000;
-  --color_borde: #cccccc;
+  --color_borde: #e0e0e0;
   --ancho_pagina: 1200px;
-  --tipo_fuente: system-ui, sans-serif;
-  --radio_tarjeta: 0.5rem;
+  --tipo_fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radio_tarjeta: 0.75rem;
+  --radio_boton: 999px;
+  --sombra_suave: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --sombra_hover: 0 8px 20px rgba(0, 0, 0, 0.10);
 }

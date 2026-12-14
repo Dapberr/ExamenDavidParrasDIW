@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin · CamisetasShop</title>
+  <title>Administración · CamisetasShop</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
 
-  <!-- Cabecera de administración -->
   <%- include("partials/header-admin") %>
 
   <!-- Contenido principal: panel de administración -->
   <main class="principal">
     <section class="admin">
-      <h1>Admin panel</h1>
-      <p>You are logged in. There are <strong><%= camisetas.length %></strong> t-shirts in the catalogue.</p>
+      <h1>Panel de administración</h1>
+      <p>Has iniciado sesión. Hay <strong><%= camisetas.length %></strong> camisetas en el catálogo.</p>
     </section>
   </main>
 
-  <!-- Pie común -->
   <%- include("partials/footer") %>
 
   <script src="/javascripts/app.js"></script>
