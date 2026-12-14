@@ -108,6 +108,30 @@ article.ficha {
     .capital {
       text-transform: capitalize;
     }
+
+    /* Enlace al estilo dentro de la lista de características */
+    ul.caracteristicas a {
+      color: var(--color_primer_plano);
+
+      &:hover {
+        color: var(--color_resaltar);
+      }
+    }
+
+    /* Botón para ir al listado del mismo estilo */
+    a.boton-estilo {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radio_tarjeta);
+      background-color: var(--color_primer_plano);
+      color: var(--color_fondo);
+      text-decoration: none;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: var(--color_resaltar);
+      }
+    }
   }
 
   /* Descripción con formato: ocupa todas las columnas de la ficha */

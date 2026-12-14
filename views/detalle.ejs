@@ -46,9 +46,15 @@
         <ul class="caracteristicas">
           <li><strong>Size:</strong> <%= camiseta.talla %></li>
           <li><strong>Color:</strong> <span class="capital"><%= camiseta.color %></span></li>
-          <li><strong>Style:</strong> <span class="capital"><%= camiseta.estilo %></span></li>
+          <!-- El estilo enlaza al listado de ese estilo -->
+          <li><strong>Style:</strong> <a href="/estilos/<%= camiseta.estilo %>" class="capital"><%= camiseta.estilo %></a></li>
           <li><strong>On sale:</strong> <%= camiseta.oferta ? 'Yes' : 'No' %></li>
         </ul>
+
+        <!-- Botón para seguir explorando camisetas del mismo estilo -->
+        <a href="/estilos/<%= camiseta.estilo %>" class="boton-estilo">
+          See all <span class="capital"><%= camiseta.estilo %></span> t-shirts
+        </a>
       </section>
 
       <!-- Descripción amplia a todo el ancho de la ficha.
